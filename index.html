@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="stylesheet" href="/src/assets/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiplication table</title>
+</head>
+
+<body>
+  <!-- dilalog window calculator -->
+   
+  <dialog class="modal" id="modal">
+    <button data-close-button class="close-button">&times;</button>
+  <h2 class="modal-title">Kalkulator</h2>
+  <div class="calculator">
+    <div class="display">
+      <div class="previous-number">
+        <p><span class="math-sing"></span></p>
+      </div>
+      <p class="current-number"></p>
+    </div>
+  </div>
+  <div class="panel">
+        <button class="clear">C</button>
+        <button class="operator">2^</button>
+        <button class="operator">:</button>
+        <button class="operator">x</button>
+        <button class="number">7</button>
+        <button class="number">8</button>
+        <button class="number">9</button>
+        <button class="operator">-</button>
+        <button class="number">4</button>
+        <button class="number">5</button>
+        <button class="number">6</button>
+        <button class="operator">+</button>
+        <button class="number">1</button>
+        <button class="number">2</button>
+        <button class="number">3</button>
+        <button class="equals">=</button>
+        <button class="number">0</button>
+        <button class="number">00</button>
+        <button class="number">.</button>
+  </div>
+    <div data-simplebar class="calculator-history"><p class="history-title">Last Calculations<button class="history-btn">Clear History</button> </p>
+        
+        <ul class="history"></ul>
+    
+      </div>
+  </dialog>
+
+  <!-- multiplication-wrapper -->
+  <div class="multiplication-wrapper">
+    <header class="multiplication-header">
+      <h1 class="title-wrapper">Multiplication table</h1>
+      <button class="open-button">Kalkulator</button>
+    </header>
+    <!-- main container with div and table -->
+    <main class="card-container">
+
+      <div class="multiplication-card scale-div indexz" id="card-one">
+        <table class="multiplication-table" id="table-one"></table>
+      </div>
+
+      <div class="multiplication-card scale-div indexz" id="card-two">
+        <table class="multiplication-table" id="table-two"></table>
+      </div>
+
+      <div class="multiplication-card scale-div" id="card-three">
+        <table class="multiplication-table" id="table-three"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-four">
+        <table class="multiplication-table" id="table-four"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-five">
+        <table class="multiplication-table" id="table-five"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-six">
+        <table class="multiplication-table" id="table-six"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-seven">
+        <table class="multiplication-table" id="table-seven"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-eight">
+        <table class="multiplication-table" id="table-eight"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-nine">
+        <table class="multiplication-table" id="table-nine"></table>
+      </div>
+
+      <div class="multiplication-card" id="card-ten">
+        <table class="multiplication-table" id="table-ten"></table>
+      </div>
+
+    </main>
+  </div>
+  <script type="module" src="/src/assets/js/app.js"></script>
+</body>
+
+</html>

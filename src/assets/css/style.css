@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap');
+
+:root {
+
+  /* background-color, color */
+
+  --bg-color-im: linear-gradient(to right bottom, #4F46E5, #802dce, #be71b3);
+  --box-sh: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+   rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  --border-color: rgba(255, 255, 255, 0.25);
+  --hover-color: rgba(20, 27, 27, 0.151);
+  --panel-button: rgba(0, 0, 0, 0.464);
+  --txt-color: #f5f5E6;
+  --btn-color: #f5f5E6;
+
+  /* font-size */
+
+  --f-size: 1rem;
+  --title-f-size: 1.5rem;
+  --btn-f-size: 2rem;
+
+  /* padding */
+
+}
+
+
+*,
+::before,
+::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: var(--bg-color-im);
+  font-family: 'Montserrat', sans-serif;
+
+}
+
+/* dilalog */
+
+.modal {
+  max-width: 50vw;
+  max-height: 90vh; 
+  width: 600px; /* Domyślna szerokość */
+  padding: 10px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centrowanie */
+  overflow-y: hidden; /* Przewijanie, jeśli treść jest za wysoka */
+  z-index: 1000;
+  background-image: var(--bg-color-im);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: var(--box-sh);
+}
+
+.modal::backdrop {
+background: rgb(0 0 0 / 0.4);
+}
+
+.close-button {
+  background-color: transparent; /* Zielone tło */
+  color: var(--btn-color);            /* Biały tekst */
+  padding: 10px 20px;       /* Wewnętrzne odstępy */
+  border: none;             /* Brak obramowania */
+  cursor: pointer;          /* Kursor wskazujący */
+  font-size: var(--btn-f-size);
+  font-weight: 400;         /* Rozmiar czcionki */
+  font-family: 'Montserrat', sans-serif;
+  transition: 0.3s ease; /* Płynne przejście */
+  justify-content: end;
+  position: relative;
+}
+
+.modal-title {
+  text-align: center;
+  background-color: transparent;
+  color: var(--txt-color);
+}
+
+.calculator {
+  margin: 10px;
+  padding: 10px;
+}
+
+.display {
+  width: 100%;
+  min-height: 20%;
+  max-height: min-content;
+  background-color: var(--bg-color-im);
+  box-shadow: var(--box-sh);
+  color:var(--txt-color);
+  word-break: break-all;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 5px;
+}
+
+.current-number {
+  font-size: var(--btn-f-size);
+  font-family: 'Montserrat', sans-serif;
+
+}
+
+.previous-number {
+  font-size: var(--btn-f-size);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.math-sing {
+  font-size: var(--btn-f-size);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.panel button {
+  font-size: var(--btn-f-size);
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--panel-button);
+  color: var(--txt-color);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all .2s ease-in-out;
+}
+
+
+.panel button:hover {
+  background-color: rgba(0, 0, 0, 0.146);
+  border-radius: 10px;
+}
+
+.equals {
+  grid-row: -1/-3;
+  grid-column: -2/-1;
+}
+
+
+.calculator-history {
+  margin: 20px;
+  background-color: var(--hover-color);
+  color: var(--txt-color);
+  padding: 5px 10px;
+  font-size: var(--title-f-size);
+  text-align: center;
+}
+
+.history {
+  list-style: none;
+}
+
+.history-title {
+  padding-bottom: 10px;
+  font-size: var(--title-f-size);
+
+}
+
+.history-btn {
+  color: var(--btn-color);
+  background: rgba(29, 27, 27, 0.603);
+  border: none;
+  font-size: 15px;
+  padding: 8px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  display: none;
+  outline: none;
+  margin: 5px auto;
+}
+
+.history-btn.active {
+  font-size: var(--title-f-size);
+  display: block;
+}
+
+.history-item {
+  margin: 8px 0px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(29, 27, 27, 0.233);
+  padding-bottom: 5px;
+}
+
+/* toast confirmation */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  background: rgba(0,0,0,0.8);
+  color: var(--btn-color);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 260ms ease;
+  z-index: 2000;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* multiplication-wrapper */
+
+.multiplication-wrapper {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.multiplication-header {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+} 
+
+.title-wrapper {
+  grid-column: 2 / -2;;
+  text-align: center;
+  margin: 10px 0 10px 0;
+  padding: 10px;
+  color: var(--txt-color);
+  /* border-bottom: 1px solid var(--border-color) */
+}
+
+.open-button {
+  grid-column: 3 / -3;;
+  place-items: center;
+  appearance: none;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  box-shadow: none;
+  color: var(--txt-color);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 16px;
+  height: 2.5em;
+  justify-content: center;
+  line-height: 1.5;
+  /* padding: calc(.5em - 2px) 1em; */
+  position: relative;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: top;
+  white-space: nowrap;
+  margin-bottom: 25px;
+}
+
+.open-button:hover {
+  background-color: rgba(0, 0, 0, 0.146);
+  border-radius: 10px;
+  border: none;
+  border-radius: 50px;
+}
+
+/* main container with div and table  */
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+}
+
+.multiplication-table {
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  padding: 20px;
+  /* border-spacing: 3px ; */
+}
+
+.multiplication-card {
+  position: relative;
+  border-radius: 18px;
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border-color);
+  color:var(--txt-color);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 10px;
+}
+
+/* .multiplication-card:hover {
+  background-color: var(--hover-color);
+} */
+
+.indexz {
+  z-index: 120;
+  position: relative;
+}
+
+
+
+/* 2. Media Queries (nadpisują globalne dla mniejszych ekranów) */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px; /* Mniejszy font na tabletach/telefonach */
+    }
+    /* ... specyficzne style dla tabletów ... */
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 12px; /* Jeszcze mniejszy font na smartfonach */
+    }
+    /* ... specyficzne style dla smartfonów ... */
+}
+

@@ -1,0 +1,498 @@
+// modal
+
+const modal = document.querySelector("#modal");
+const openModal = document.querySelector(".open-button");
+const closeModal = document.querySelector(".close-button");
+
+openModal.addEventListener("click", () => {
+  modal.showModal();
+});
+
+closeModal.addEventListener("click", () => {
+  modal.close();
+});
+
+// calculator
+
+const clearButton = document.querySelector(".clear")
+const operatorButton = document.querySelectorAll(".operator");
+const numberButton = document.querySelectorAll(".number");
+const currentNumber = document.querySelector(".current-number");
+const previousNumber = document.querySelector(".previous-number p");
+const mathSing = document.querySelector(".math-sing");
+const equalsButton = document.querySelector(".equals");
+const historyBtn = document.querySelector(".history-btn");
+const calculatorHistory = document.querySelector(".history");
+
+
+// variable for storing calculations
+
+let result = "";
+
+
+
+function displayNumber () {
+
+  // to co klikami jeśli się równa ".", czyli jeśli klikniemy na kropkę i (&&) currentNumber (nasza liczba jeśli ją mamy) juz zawiera (include) kropkę to zwróć funkcję nic nie rób.
+  if(this.textContent === "." && currentNumber.innerHTML.includes("."))return;
+
+  // jeżeli jako pierwszy button zostanie kliknięta kropka to nasz numer jest równy 0 to zwróc nam currentNumber równy .0
+  if(this.textContent === "." && currentNumber.innerHTML === "") return currentNumber.innerHTML = ".0";
+
+  currentNumber.innerHTML += this.textContent;
+};
+
+// funkcja zajmujaca się operatorami
+function operate () {
+
+  // jeśli naszej pierwszej liczby nie ma i jeśli klikniemy w tym czasie minus to currentNumber równa się minus, daje nam to ujemne liczby
+  // ta instrukcja jest do tworzenia ujemnych liczb
+
+  if(currentNumber.innerHTML === "" && this.textContent === "-"){
+    currentNumber.innerHTML = "-"
+  } else if(currentNumber.innerHTML === ""){
+    return;
+  };
+
+    // jeżeli nasz mathSign jest różny od 0 to showResult, 
+  if(mathSing.innerHTML !== ""){
+    showResult();
+  };
+
+    // a jeżli mamy operator to nasz currentNumber ma być przypisany do previous Number, a current number ma się wyzerować żeby była mozliwośc wpisania nowej liczby
+  previousNumber.innerHTML = currentNumber.innerHTML;
+  mathSing.innerHTML = this.textContent;
+  currentNumber.innerHTML = "";
+
+
+};
+
+function showResult () {
+
+  // jeżeli nie mamy drugiej liczby w działaniu po prosty zwróć funkcję, nic się njie będzie działo
+  if(previousNumber.innerHTML === "" || currentNumber.innerHTML === "") return;
+
+  // przypisanie currentNumber i previousNumber oraz mathSing do zmiennych o krótrzej nazwie
+
+  let a = Number(currentNumber.innerHTML);
+  let b = Number(previousNumber.innerHTML);
+  let operator = mathSing.innerHTML
+
+  // instrukcja switch do obliczeń
+
+  switch(operator){
+    case "+":
+      result = a + b;
+      break;
+      case "-":
+      result = b - a;
+      break;
+      case "x":
+      result = a * b;
+      break;
+      case ":":
+      result = b / a;
+      break;
+      case "2^":
+      result = b ** a;
+      break;
+  };
+  // wywołanie funkcji dodawania do historii, last history
+  addToHistory();
+
+  // 
+  historyBtn.classList.add("active");
+  // przypisanie currentNumber do result, zmiennej przechowującej wynik
+  currentNumber.innerHTML = result;
+  // resetuje to znak matematyczny
+  previousNumber.innerHTML = "";
+  mathSing.innerHTML = "";
+};
+
+  // funkcja dodawania do historii, last history
+function addToHistory () {
+  const newHistoryItem = document.createElement("li");
+  newHistoryItem.innerHTML = `${currentNumber.innerHTML} ${mathSing.innerHTML} 
+  ${previousNumber.innerHTML} = ${result}`
+  newHistoryItem.classList.add("history-item");
+  calculatorHistory.appendChild(newHistoryItem);
+
+};
+function clearScreen () {
+  currentNumber.innerHTML = "";
+  previousNumber.innerHTML = "";
+  mathSing.innerHTML = "";
+  result = "";
+  showToast("Screen cleared");
+};
+function clearHistory () {
+
+  // Remove all history items and deactivate history button
+  while (calculatorHistory.firstChild) {
+    calculatorHistory.removeChild(calculatorHistory.firstChild);
+  }
+  historyBtn.classList.remove("active");
+
+};
+
+// helper: show a short toast message
+function showToast(message = "Done", ms = 1400) {
+  const existing = document.querySelector(".toast");
+  if (existing) {
+    existing.textContent = message;
+    existing.classList.remove("show");
+    // restart animation
+    void existing.offsetWidth;
+    existing.classList.add("show");
+    clearTimeout(existing._hideTimeout);
+    existing._hideTimeout = setTimeout(() => existing.classList.remove("show"), ms);
+    return;
+  }
+
+  const toast = document.createElement("div");
+  toast.className = "toast show";
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  toast._hideTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 300);
+  }, ms);
+}
+
+
+// Button Listener for calculator
+
+operatorButton.forEach((button) => button.addEventListener("click", operate));
+
+equalsButton.addEventListener("click", showResult);
+
+clearButton.addEventListener("click", clearScreen);
+
+numberButton.forEach((button) => {
+  button.addEventListener("click", displayNumber)
+});
+
+historyBtn.addEventListener("click", clearHistory);
+
+// multiplication
+
+const tableOne = document.querySelector("#table-one");
+const tableTwo = document.querySelector("#table-two");
+const tableThree = document.querySelector("#table-three");
+const tableFour = document.querySelector("#table-four");
+const tableFive = document.querySelector("#table-five");
+const tableSix = document.querySelector("#table-six");
+const tableSeven = document.querySelector("#table-seven");
+const tableEight = document.querySelector("#table-eight");
+const tableNine = document.querySelector("#table-nine");
+const tableTen = document.querySelector("#table-ten");
+
+const multiDiv = document.querySelectorAll(".multiplication-card");
+
+// scale div, addEventListener
+multiDiv.forEach(div => {
+  div.addEventListener("mouseover", function () {
+
+    if (div === null) return
+    div.classList.add('indexz')
+
+    // size scaling
+    this.style.transform = 'scale(1.5)';
+    // multiDiv.classList.add('top-level');
+
+
+  });
+
+  div.addEventListener('mouseout', function () {
+
+    if (div === null) return
+    div.classList.remove('indexz')
+    // Return to original size
+    this.style.transform = 'scale(1)';
+    // multiDiv.classList.remove('top-level');
+
+
+  });
+
+});
+
+// multiplication table for loop
+
+function multiTable() {
+  // 1
+
+  const number = 1;
+
+  //  use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+    const row = document.createElement("tr");
+
+    // create and fill cells
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result 
+    const result = number * i;
+
+    multiCell.textContent = `${number} x ${i} =`;
+    resultCell.textContent = number * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+    tableOne.appendChild(row);
+
+
+    // display the multiplication table in the console log
+
+    console.log(`${number} * ${i} = ${result}`);
+  };
+
+  // 2
+
+  const numberTwo = 2;
+
+  //  use for loop to iterate from 1 to 10
+
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+    const row = document.createElement("tr");
+
+    // create and fill cells
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberTwo} x ${i} =`;
+    resultCell.textContent = numberTwo * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+    tableTwo.appendChild(row);
+
+  };
+
+  // 3
+
+  const numberThree = 3;
+
+  //  use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+    const row = document.createElement("tr");
+
+    // create and fill cells
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberThree} x ${i} =`;
+    resultCell.textContent = numberThree * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+    tableThree.appendChild(row);
+
+  };
+
+  // 4
+
+  const numberFour = 4;
+
+  //  use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+    const row = document.createElement("tr");
+
+    // create and fill cells
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberFour} x ${i} =`;
+    resultCell.textContent = numberFour * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+    tableFour.appendChild(row);
+
+  };
+
+  const numberFive = 5;
+
+  //  use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+    const row = document.createElement("tr");
+
+    // create and fill cells
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberFive} x ${i} =`;
+    resultCell.textContent = numberFive * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+    tableFive.appendChild(row);
+
+  };
+
+  const numberSix = 6;
+
+  // use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+
+    const row = document.createElement("tr");
+
+    // create and fill ceells
+
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberSix} x ${i} =`;
+    resultCell.textContent = numberSix * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+
+    tableSix.appendChild(row);
+
+  };
+
+  const numberSeven = 7;
+
+  // use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+
+    const row = document.createElement("tr");
+
+    // create and fill ceells
+
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberSeven} x ${i} =`;
+    resultCell.textContent = numberSeven * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+
+    tableSeven.appendChild(row);
+
+  };
+
+  const numberEight = 8;
+
+  // use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+
+    const row = document.createElement("tr");
+
+    // create and fill ceells
+
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberEight} x ${i} =`;
+    resultCell.textContent = numberEight * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+
+    tableEight.appendChild(row);
+
+  };
+
+  const numberNine = 9;
+
+  // use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+
+    const row = document.createElement("tr");
+
+    // create and fill ceells
+
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberNine} x ${i} =`;
+    resultCell.textContent = numberNine * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+
+    tableNine.appendChild(row);
+
+  };
+
+  const numberTen = 10;
+
+  // use for loop to iterate from 1 to 10
+  for (let i = 1; i <= 10; i++) {
+
+    // create table row
+
+    const row = document.createElement("tr");
+
+    // create and fill ceells
+
+    const multiCell = document.createElement("td");
+    const resultCell = document.createElement("td");
+
+    // calculate the result of the current number times i
+
+    multiCell.textContent = `${numberTen} x ${i} =`;
+    resultCell.textContent = numberTen * i;
+
+    row.appendChild(multiCell);
+    row.appendChild(resultCell);
+
+
+    tableTen.appendChild(row);
+
+  };
+
+};
+
+multiTable();
+
+
+
+
+
